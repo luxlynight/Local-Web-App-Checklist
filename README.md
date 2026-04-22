@@ -1,6 +1,6 @@
-# Pentest Checklist
+# Web Application Pentest Checklist
 
-Local-first browser app for working through a pentest checklist on your own machine.
+Local-first browser app for working through a web application pentest checklist on your own machine.
 
 ## What's in the repo
 
