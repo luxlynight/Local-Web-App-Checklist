@@ -1,15 +1,12 @@
 const {
   ENCRYPTED_STORAGE_KEY,
   ENCRYPTED_STORAGE_VERSION,
-  LEGACY_PROGRESS_STORAGE_KEY,
-  LEGACY_SCOPE_STORAGE_KEY,
   PENDING_IMPORT_STORAGE_KEY,
   SESSION_PASSPHRASE_KEY,
   decryptStoredState,
   encryptStoredState,
   isPlainObject,
   mergeScopeWithDefaults,
-  normalizeProgressStore,
 } = window.AppCore;
 
 const ACCEPTED_IMPORT_FILE_TYPES = new Set(["application/json"]);
@@ -35,7 +32,6 @@ const state = {
   message: "",
   encryptedRecord: null,
   pendingImportRecord: null,
-  hasLegacyData: false,
 };
 
 bootstrap();
@@ -43,7 +39,6 @@ bootstrap();
 function bootstrap() {
   state.pendingImportRecord = loadPendingImportRecord();
   state.encryptedRecord = state.pendingImportRecord || loadEncryptedRecord();
-  state.hasLegacyData = hasLegacyPlaintextData();
   state.mode = state.encryptedRecord ? "unlock" : "setup";
   bindEvents();
   render();
@@ -98,17 +93,14 @@ async function handleSubmit(event) {
       setMessage("Passphrases do not match.");
       return;
     }
-    const pendingLegacyProgress = loadLegacyProgress();
-    const pendingLegacyScope = loadLegacyRawScope();
     const bundle = {
       version: ENCRYPTED_STORAGE_VERSION,
-      progress: normalizeProgressStore(pendingLegacyProgress),
+      progress: {},
       collapsed: {},
-      scope: mergeScopeWithDefaults(pendingLegacyScope || {}),
+      scope: mergeScopeWithDefaults({}),
     };
     const encrypted = await encryptStoredState(bundle, passphrase);
     localStorage.setItem(ENCRYPTED_STORAGE_KEY, JSON.stringify(encrypted));
-    clearLegacyPlaintextStorage();
     sessionStorage.setItem(SESSION_PASSPHRASE_KEY, passphrase);
     sessionStorage.removeItem(PENDING_IMPORT_STORAGE_KEY);
     window.location.href = getNextPage() || resolveDefaultAppPage(bundle.scope);
@@ -122,7 +114,6 @@ async function handleSubmit(event) {
       sessionStorage.removeItem(PENDING_IMPORT_STORAGE_KEY);
       state.pendingImportRecord = null;
     }
-    clearLegacyPlaintextStorage();
     sessionStorage.setItem(SESSION_PASSPHRASE_KEY, passphrase);
     if (!decrypted) {
       throw new Error("decrypt failed");
@@ -138,9 +129,7 @@ function render() {
   els.confirmRow.hidden = state.mode !== "setup";
   els.title.textContent = state.mode === "setup" ? "Set up protected storage" : "Unlock checklist";
   els.description.textContent = state.mode === "setup"
-    ? (state.hasLegacyData
-        ? "Set a passphrase to encrypt your existing local checklist data before continuing."
-        : "Set a passphrase to keep checklist notes and evidence encrypted on this machine.")
+    ? "Set a passphrase to keep checklist notes and evidence encrypted on this machine."
     : (state.pendingImportRecord
         ? "Enter the passphrase for the imported encrypted checklist bundle to verify it before opening the app."
         : "Enter your passphrase to unlock the locally encrypted checklist data.");
@@ -222,38 +211,9 @@ function isEncryptedRecord(value) {
     && value.ciphertext;
 }
 
-function loadLegacyProgress() {
-  try {
-    return normalizeProgressStore(JSON.parse(localStorage.getItem(LEGACY_PROGRESS_STORAGE_KEY) || "{}"));
-  } catch {
-    return {};
-  }
-}
-
-function loadLegacyRawScope() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(LEGACY_SCOPE_STORAGE_KEY) || "null");
-    return parsed && typeof parsed === "object" ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
-function hasLegacyPlaintextData() {
-  return Boolean(
-    localStorage.getItem(LEGACY_PROGRESS_STORAGE_KEY)
-    || localStorage.getItem(LEGACY_SCOPE_STORAGE_KEY),
-  );
-}
-
 function isSupportedImportFile(file) {
   const name = String(file?.name || "").toLowerCase();
   const type = String(file?.type || "").toLowerCase();
   return ACCEPTED_IMPORT_FILE_TYPES.has(type)
     || ACCEPTED_IMPORT_FILE_EXTENSIONS.some((extension) => name.endsWith(extension));
-}
-
-function clearLegacyPlaintextStorage() {
-  localStorage.removeItem(LEGACY_PROGRESS_STORAGE_KEY);
-  localStorage.removeItem(LEGACY_SCOPE_STORAGE_KEY);
 }

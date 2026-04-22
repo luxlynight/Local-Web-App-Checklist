@@ -7,8 +7,6 @@ const {
   DEFAULT_SCOPE,
   ENCRYPTED_STORAGE_KEY,
   ENCRYPTED_STORAGE_VERSION,
-  LEGACY_PROGRESS_STORAGE_KEY,
-  LEGACY_SCOPE_STORAGE_KEY,
   SESSION_PASSPHRASE_KEY,
   decryptStoredState,
   encryptStoredState,
@@ -20,7 +18,6 @@ const {
   normalizeEvidenceAssets,
   normalizeNotes,
   normalizeProgressStore,
-  stripLegacySeedScope,
   toSafeExternalUrl,
 } = window.AppCore;
 
@@ -66,10 +63,7 @@ const state = {
   security: {
     status: "loading",
     hasEncryptedStore: false,
-    hasLegacyData: false,
     pendingImportRecord: null,
-    pendingLegacyProgress: {},
-    pendingLegacyScope: null,
     passphrase: "",
     message: "",
     startupError: "",
@@ -338,10 +332,7 @@ function bindEvents() {
       state.page = "scope";
       state.security.passphrase = "";
       state.security.hasEncryptedStore = false;
-      state.security.hasLegacyData = false;
       state.security.pendingImportRecord = null;
-      state.security.pendingLegacyProgress = {};
-      state.security.pendingLegacyScope = null;
       state.security.status = "setup";
       state.security.message = "";
       redirectToProtectedStorage();
@@ -360,33 +351,14 @@ async function lockSession() {
   await persistEncryptedState({ immediate: true });
   state.security.passphrase = "";
   state.security.pendingImportRecord = null;
-  state.security.pendingLegacyProgress = {};
-  state.security.pendingLegacyScope = null;
   sessionStorage.removeItem(SESSION_PASSPHRASE_KEY);
   state.security.message = "";
   state.activeEvidenceField = null;
   redirectToProtectedStorage();
 }
 
-function loadLegacyProgress() {
-  try {
-    return normalizeProgressStore(JSON.parse(localStorage.getItem(LEGACY_PROGRESS_STORAGE_KEY) || "{}"));
-  } catch {
-    return {};
-  }
-}
-
-function loadLegacyRawScope() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(LEGACY_SCOPE_STORAGE_KEY) || "null");
-    return parsed && typeof parsed === "object" ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
-function loadScope(savedScope = loadLegacyRawScope()) {
-  if (savedScope && Object.keys(savedScope).length) return mergeScopeWithDefaults(stripLegacySeedScope(savedScope));
+function loadScope(savedScope = null) {
+  if (savedScope && Object.keys(savedScope).length) return mergeScopeWithDefaults(savedScope);
   return structuredClone(DEFAULT_SCOPE);
 }
 
@@ -470,14 +442,8 @@ function loadEncryptedRecord() {
   }
 }
 
-function clearLegacyPlaintextStorage() {
-  localStorage.removeItem(LEGACY_PROGRESS_STORAGE_KEY);
-  localStorage.removeItem(LEGACY_SCOPE_STORAGE_KEY);
-}
-
 function clearStoredAppState() {
   localStorage.removeItem(ENCRYPTED_STORAGE_KEY);
-  clearLegacyPlaintextStorage();
 }
 
 function getTestProgress(id, stepCount) {

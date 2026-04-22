@@ -1,7 +1,5 @@
 (function defineAppCore(global) {
   const ENCRYPTED_STORAGE_KEY = "pentest-checklist-store-v2";
-  const LEGACY_PROGRESS_STORAGE_KEY = "pentest-checklist-progress-v1";
-  const LEGACY_SCOPE_STORAGE_KEY = "pentest-checklist-scope-v1";
   const SESSION_PASSPHRASE_KEY = "pentest-checklist-session-passphrase-v1";
   const PENDING_IMPORT_STORAGE_KEY = "pentest-checklist-pending-import-v1";
   const ACCEPTED_IMAGE_DATA_URL_PREFIXES = [
@@ -25,16 +23,6 @@
     hostInventory: [],
     accountInventory: [],
     apiInventory: [],
-  };
-
-  const LEGACY_SCOPE_SEED = {
-    targetName: "Acme Demo Shop",
-    environment: "Local demo environment",
-    baseUrls: "https://demo.acme.test\nhttps://api.demo.acme.test",
-    inScope: "Customer storefront\nAuthenticated user account area\nPublic and authenticated JSON API",
-    outOfScope: "Payment processor sandbox\nThird-party analytics dashboards\nCorporate SSO tenant",
-    constraints: "Benign sample data only\nNo destructive actions outside the demo dataset\nRate-limit testing kept intentionally light",
-    notes: "This is seeded placeholder scope data for local UI testing. Replace it before using the app for real engagements.",
   };
 
   function escapeHtml(value) {
@@ -141,7 +129,7 @@
 
   function mergeScopeWithDefaults(scope) {
     const merged = structuredClone(DEFAULT_SCOPE);
-    const clean = stripLegacySeedScope(scope || {});
+    const clean = scope || {};
     const fallbackSections = splitScopeValues(clean?.inScope);
     const fallbackHosts = splitScopeValues(clean?.baseUrls);
     for (const [key, value] of Object.entries(clean)) {
@@ -150,7 +138,7 @@
           ? value.filter(isMeaningfulSectionRow)
           : (fallbackSections.length
               ? fallbackSections.map((section, index) => ({
-                  id: `migrated-section-${index}`,
+                  id: `section-${index}`,
                   section,
                   notes: "",
                 }))
@@ -162,7 +150,7 @@
           ? value.filter(isMeaningfulHostRow)
           : (fallbackHosts.length
               ? fallbackHosts.map((host, index) => ({
-                  id: `migrated-host-${index}`,
+                  id: `host-${index}`,
                   host,
                   notes: "",
                 }))
@@ -192,7 +180,7 @@
     if (!Array.isArray(clean?.sectionInventory) || !clean.sectionInventory.length) {
       merged.sectionInventory = fallbackSections.length
         ? fallbackSections.map((section, index) => ({
-            id: `migrated-section-${index}`,
+            id: `section-${index}`,
             section,
             notes: "",
           }))
@@ -201,7 +189,7 @@
     if (!Array.isArray(clean?.hostInventory) || !clean.hostInventory.length) {
       merged.hostInventory = fallbackHosts.length
         ? fallbackHosts.map((host, index) => ({
-            id: `migrated-host-${index}`,
+            id: `host-${index}`,
             host,
             notes: "",
           }))
@@ -210,28 +198,6 @@
     merged.inScope = sectionInventoryToText(merged.sectionInventory);
     merged.baseUrls = hostInventoryToText(merged.hostInventory);
     return merged;
-  }
-
-  function stripLegacySeedScope(scope) {
-    const next = structuredClone(scope || {});
-    for (const [key, value] of Object.entries(LEGACY_SCOPE_SEED)) {
-      if (String(next[key] || "").trim() === value) {
-        next[key] = "";
-      }
-    }
-    if (Array.isArray(next.sectionInventory)) {
-      next.sectionInventory = next.sectionInventory.filter((item) => !String(item?.id || "").startsWith("seed-"));
-    }
-    if (Array.isArray(next.hostInventory)) {
-      next.hostInventory = next.hostInventory.filter((item) => !String(item?.id || "").startsWith("seed-"));
-    }
-    if (Array.isArray(next.accountInventory)) {
-      next.accountInventory = next.accountInventory.filter((item) => !String(item?.id || "").startsWith("seed-"));
-    }
-    if (Array.isArray(next.apiInventory)) {
-      next.apiInventory = next.apiInventory.filter((item) => !String(item?.id || "").startsWith("seed-"));
-    }
-    return next;
   }
 
   function isMeaningfulAccountRow(row) {
@@ -381,8 +347,6 @@
     DEFAULT_SCOPE,
     ENCRYPTED_STORAGE_KEY,
     ENCRYPTED_STORAGE_VERSION,
-    LEGACY_PROGRESS_STORAGE_KEY,
-    LEGACY_SCOPE_STORAGE_KEY,
     PENDING_IMPORT_STORAGE_KEY,
     SESSION_PASSPHRASE_KEY,
     decryptStoredState,
@@ -396,7 +360,6 @@
     normalizeNotes,
     normalizeProgressStore,
     shutdownApp,
-    stripLegacySeedScope,
     toSafeExternalUrl,
   };
 })(globalThis);
