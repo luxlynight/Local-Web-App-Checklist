@@ -1,0 +1,26 @@
+name: Feature prompt
+description: Request a feature by supplying a prompt.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the feature as a prompt. Plain language is fine.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: What should be added, changed, or improved?
+      placeholder: Add a button that exports the checklist summary as Markdown.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Add screenshots, examples, or constraints if they matter.
+      placeholder: Optional context.
+    validations:
+      required: false

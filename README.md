@@ -34,6 +34,10 @@ python3 -m json.tool app/data/checklist-data.json
 python3 -m py_compile start.py
 ```
 
+## Feature Requests
+
+Open an issue if you want a feature added. You can simply provide a prompt that describes what you want changed, added, or improved.
+
 ## Notes
 
 - App state is stored locally in the browser.
