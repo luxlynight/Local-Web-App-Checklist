@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Application Pentest Checklist</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-app-page="checklist">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <div class="sidebar-title-row">
+            <p class="eyebrow">Local Checklist</p>
+            <div class="data-toolbar">
+              <button id="lock-session" class="data-inline-action" type="button" aria-label="Lock session">🔒</button>
+              <button id="export-progress" class="data-inline-action" type="button" aria-label="Export progress">↓</button>
+              <button id="reset-progress" class="data-inline-action danger" type="button" aria-label="Reset local progress">&times;</button>
+              <button class="data-inline-action danger" type="button" aria-label="Stop local server" data-shutdown-app>⏻</button>
+            </div>
+          </div>
+          <h1 id="app-title">Application Pentest</h1>
+          <div class="summary summary-subtle" id="summary"></div>
+        </div>
+
+        <div class="sidebar-block">
+          <nav class="top-nav">
+            <button id="nav-scope" class="top-nav-button" type="button">Scope</button>
+            <button id="nav-checklist" class="top-nav-button active" type="button">Checklist</button>
+          </nav>
+        </div>
+
+        <div class="sidebar-block checklist-sidebar-only">
+          <div class="search-shell">
+            <input
+              id="search"
+              type="text"
+              inputmode="search"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="ID, title, route, auth, upload..."
+            />
+          </div>
+        </div>
+
+        <div class="sidebar-block checklist-sidebar-only">
+          <div class="filters">
+            <div>
+              <select id="priority-filter">
+                <option value="all">All priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div>
+              <select id="status-filter">
+                <option value="all">All states</option>
+                <option value="na">N/A</option>
+                <option value="finished">Finished</option>
+                <option value="in-progress">In progress</option>
+                <option value="untouched">Untouched</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-block checklist-sidebar-only">
+          <div id="category-list" class="category-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <section id="checklist-page" class="page-section">
+          <header class="main-header">
+            <div class="legend">
+              <span><i class="dot na"></i>N/A</span>
+              <span><i class="dot untouched"></i>Untouched</span>
+              <span><i class="dot in-progress"></i>In progress</span>
+              <span><i class="dot finished"></i>Finished</span>
+            </div>
+          </header>
+
+          <section id="test-case-list" class="test-case-list"></section>
+        </section>
+      </main>
+    </div>
+
+    <template id="test-case-template">
+      <article class="test-card">
+        <div class="test-card-header">
+          <button class="collapsible-toggle test-card-toggle" type="button">
+            <div class="header-main">
+              <h3></h3>
+              <p class="meta-line"></p>
+            </div>
+          </button>
+          <div class="header-side-controls">
+            <div class="status-stack">
+              <span class="status-pill"></span>
+              <span class="priority-pill"></span>
+              <div class="progress-control-row">
+                <span class="progress-label"></span>
+                <span class="na-inline-toggle">N/A</span>
+              </div>
+            </div>
+            <button class="collapse-indicator-button collapsible-toggle" type="button" aria-label="Toggle details">
+              <span class="collapse-indicator" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="test-card-body">
+          <div class="test-grid">
+            <section class="panel action-checklist-panel"><h4>Action Checklist</h4><div class="steps"></div></section>
+            <section class="panel"><h4>References</h4><ul class="references"></ul></section>
+          </div>
+          <div class="test-meta-strip">
+            <section class="panel test-meta-panel"><h4>Preconditions</h4><p class="preconditions"></p></section>
+            <section class="panel test-meta-panel"><h4>Expected Secure Behavior</h4><p class="expected"></p></section>
+            <section class="panel test-meta-panel"><h4>Evidence To Capture</h4><p class="evidence"></p></section>
+            <section class="panel test-meta-panel"><h4>Mappings</h4><p class="mapping"></p></section>
+          </div>
+          <section class="panel"><h4>Working Notes</h4><div class="notes-grid"></div></section>
+          <div class="item-state-row">
+            <section class="completion-panel">
+              <div class="completion-row">
+                <button class="completed-button" type="button">Completed</button>
+              </div>
+              <p class="completion-hint"></p>
+            </section>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app-core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

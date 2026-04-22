@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Application Pentest Scope</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-app-page="scope">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <div class="sidebar-title-row">
+            <p class="eyebrow">Local Checklist</p>
+            <div class="data-toolbar">
+              <button id="lock-session" class="data-inline-action" type="button" aria-label="Lock session">🔒</button>
+              <button id="export-progress" class="data-inline-action" type="button" aria-label="Export progress">↓</button>
+              <button id="reset-progress" class="data-inline-action danger" type="button" aria-label="Reset local progress">&times;</button>
+              <button class="data-inline-action danger" type="button" aria-label="Stop local server" data-shutdown-app>⏻</button>
+            </div>
+          </div>
+          <h1 id="app-title">Application Pentest</h1>
+          <div class="summary summary-subtle" id="summary"></div>
+        </div>
+
+        <div class="sidebar-block">
+          <nav class="top-nav">
+            <button id="nav-scope" class="top-nav-button active" type="button">Scope</button>
+            <button id="nav-checklist" class="top-nav-button" type="button">Checklist</button>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <section id="scope-page" class="page-section">
+          <header class="main-header">
+            <div>
+              <p class="section-intro">
+                Define the target, reusable context, and shared test inventory before working through the checklist.
+              </p>
+            </div>
+          </header>
+
+          <section class="scope-panel panel">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-caption">Capture the target, environment, boundaries, and operating constraints.</p>
+              </div>
+            </div>
+            <div id="scope-grid" class="scope-grid"></div>
+          </section>
+
+          <section class="scope-panel panel">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">Reusable Inventory</p>
+                <h3>Sections</h3>
+                <p class="section-caption">Track application areas, workflows, or modules you want to reference during testing.</p>
+              </div>
+            </div>
+            <div class="api-table-wrap inventory-table-wrap">
+              <table class="api-table inventory-table">
+                <thead>
+                  <tr><th>Section</th><th>Notes</th><th></th></tr>
+                </thead>
+                <tbody id="section-table-body"></tbody>
+              </table>
+            </div>
+            <div class="scope-toolbar">
+              <button id="paste-section-table" class="scope-inline-action" type="button" aria-label="Paste sections">⎘</button>
+              <button id="add-section-row" class="scope-inline-action" type="button" aria-label="Add section">+</button>
+            </div>
+            <div id="section-paste-panel" class="api-paste-panel" hidden>
+              <label class="field-label" for="section-paste-input">Paste a table copied from Word, Google Docs, Excel, or Markdown. Columns supported: `section`, `notes`.</label>
+              <textarea id="section-paste-input"></textarea>
+              <div class="button-row">
+                <button id="import-section-table" type="button">Import rows</button>
+                <button id="cancel-section-paste" class="ghost-button" type="button">Cancel</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="scope-panel panel">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">Reusable Inventory</p>
+                <h3>Hosts</h3>
+                <p class="section-caption">Keep target URLs and hosts in a clean list that can be reused in checklist notes.</p>
+              </div>
+            </div>
+            <div class="api-table-wrap inventory-table-wrap">
+              <table class="api-table inventory-table">
+                <thead>
+                  <tr><th>Host</th><th>Notes</th><th></th></tr>
+                </thead>
+                <tbody id="host-table-body"></tbody>
+              </table>
+            </div>
+            <div class="scope-toolbar">
+              <button id="paste-host-table" class="scope-inline-action" type="button" aria-label="Paste hosts">⎘</button>
+              <button id="add-host-row" class="scope-inline-action" type="button" aria-label="Add host">+</button>
+            </div>
+            <div id="host-paste-panel" class="api-paste-panel" hidden>
+              <label class="field-label" for="host-paste-input">Paste a table copied from Word, Google Docs, Excel, or Markdown. Columns supported: `host`, `notes`.</label>
+              <textarea id="host-paste-input"></textarea>
+              <div class="button-row">
+                <button id="import-host-table" type="button">Import rows</button>
+                <button id="cancel-host-paste" class="ghost-button" type="button">Cancel</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="scope-panel panel">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">Reusable Inventory</p>
+                <h3>Roles</h3>
+                <p class="section-caption">Keep shared test identities here so they can be reused across checklist items.</p>
+              </div>
+            </div>
+            <div class="api-table-wrap inventory-table-wrap">
+              <table class="api-table inventory-table">
+                <thead>
+                  <tr><th>Role</th><th>Identifier</th><th>Notes</th><th></th></tr>
+                </thead>
+                <tbody id="account-table-body"></tbody>
+              </table>
+            </div>
+            <div class="scope-toolbar">
+              <button id="paste-account-table" class="scope-inline-action" type="button" aria-label="Paste roles">⎘</button>
+              <button id="add-account-row" class="scope-inline-action" type="button" aria-label="Add role">+</button>
+            </div>
+            <div id="account-paste-panel" class="api-paste-panel" hidden>
+              <label class="field-label" for="account-paste-input">Paste a table copied from Word, Google Docs, Excel, or Markdown. Columns supported: `role`, `identifier`, `notes`.</label>
+              <textarea id="account-paste-input"></textarea>
+              <div class="button-row">
+                <button id="import-account-table" type="button">Import rows</button>
+                <button id="cancel-account-paste" class="ghost-button" type="button">Cancel</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="scope-panel panel">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">Reusable Inventory</p>
+                <h3>APIs</h3>
+                <p class="section-caption">Keep reusable endpoints grouped here for checklist selection and note-taking.</p>
+              </div>
+            </div>
+            <div class="api-table-wrap inventory-table-wrap">
+              <table class="api-table inventory-table">
+                <thead>
+                  <tr><th>Group</th><th>Method</th><th>Path</th><th>Notes</th><th></th></tr>
+                </thead>
+                <tbody id="api-table-body"></tbody>
+              </table>
+            </div>
+            <div class="scope-toolbar">
+              <input id="import-postman-collection" class="hidden-file-input" type="file" accept="application/json,.json" hidden />
+              <button id="export-api-latex" class="scope-inline-action" type="button" aria-label="Download API inventory LaTeX">↓</button>
+              <button id="choose-postman-collection" class="scope-inline-action" type="button" aria-label="Import Postman collection">↑</button>
+              <button id="paste-api-table" class="scope-inline-action" type="button" aria-label="Paste APIs">⎘</button>
+              <button id="add-api-row" class="scope-inline-action" type="button" aria-label="Add API">+</button>
+            </div>
+            <div id="api-paste-panel" class="api-paste-panel" hidden>
+              <label class="field-label" for="api-paste-input">Paste a table copied from Word, Google Docs, Excel, or Markdown. Columns supported: `group`, `method`, `path`, `notes`.</label>
+              <textarea id="api-paste-input"></textarea>
+              <div class="button-row">
+                <button id="import-api-table" type="button">Import rows</button>
+                <button id="cancel-api-paste" class="ghost-button" type="button">Cancel</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app-core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

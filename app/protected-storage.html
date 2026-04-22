@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Protected Storage</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="protected-storage-page" class="security-gate">
+      <div class="security-card">
+        <div class="security-header">
+          <p class="eyebrow">Protected Storage</p>
+          <h1 id="security-title">Unlock checklist</h1>
+          <p id="security-description" class="security-copy">
+            Enter your passphrase to unlock the locally encrypted checklist data.
+          </p>
+        </div>
+        <div class="security-points">
+          <div class="security-point">
+            <strong>Encrypted on this machine</strong>
+            <span>Notes, scope, and evidence stay sealed until you unlock the session.</span>
+          </div>
+          <div class="security-point">
+            <strong>Local-first workflow</strong>
+            <span>You can still export and import encrypted checklist bundles when needed.</span>
+          </div>
+        </div>
+        <form id="security-form" class="security-form">
+          <div id="security-passphrase-row" class="security-field">
+            <label class="field-label" for="security-passphrase">Passphrase</label>
+            <input id="security-passphrase" type="password" autocomplete="current-password" />
+          </div>
+          <div id="security-confirm-row" hidden>
+            <div class="security-field">
+              <label class="field-label" for="security-confirm-passphrase">Confirm passphrase</label>
+              <input id="security-confirm-passphrase" type="password" autocomplete="new-password" />
+            </div>
+          </div>
+          <p id="security-message" class="security-message" hidden></p>
+          <div class="button-row">
+            <button id="security-submit" class="security-submit" type="submit">Unlock</button>
+            <div class="security-action-group">
+              <button id="choose-import-bundle" class="security-submit" type="button">Import</button>
+              <button class="ghost-button danger shutdown-button" type="button" data-shutdown-app>Stop Server</button>
+            </div>
+          </div>
+          <input id="import-bundle" class="hidden-file-input" type="file" accept="application/json,.json" hidden />
+        </form>
+      </div>
+    </section>
+    <script src="./app-core.js"></script>
+    <script src="./protected-storage.js"></script>
+  </body>
+</html>

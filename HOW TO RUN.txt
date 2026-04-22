@@ -1,0 +1,36 @@
+Local Checklist App
+
+The launcher files live in the repository root.
+
+Run the launcher for your operating system:
+
+macOS
+- Double-click `start.command`
+
+Windows
+- Double-click `start.vbs`
+- If Windows blocks it or you need to troubleshoot, use `start.bat`
+
+Linux
+- Run `./start.sh`
+
+What happens next:
+- a small local server starts on your machine
+- your browser opens automatically
+- the app runs locally in the browser
+
+Requirements:
+- Python 3 must be installed
+
+Important:
+- keep the files inside `app/` together
+- do not open the HTML files directly with file://
+- use the launcher instead
+
+If the browser does not open automatically:
+- look at the URL printed in the terminal window
+- open that URL manually in your browser
+
+Windows note:
+- `start.vbs` opens the app without leaving a console window on screen
+- `start.bat` is the fallback launcher if you want to see console output
