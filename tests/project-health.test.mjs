@@ -61,6 +61,7 @@ test("post-login pages do not expose progress import controls", async () => {
 
 test("protected-storage page exposes encrypted bundle import", async () => {
   const html = await readFile(new URL("protected-storage.html", APP_ROOT), "utf8");
+  assert.match(html, /class="button-row security-actions"/);
   assert.match(html, /id="choose-import-bundle"/);
   assert.match(html, /id="import-bundle"/);
   assert.match(html, /Import</);
@@ -74,11 +75,15 @@ test("protected-storage page exposes encrypted bundle import", async () => {
 test("protected-storage actions stay on one row", async () => {
   const css = await readFile(new URL("styles.css", APP_ROOT), "utf8");
   assert.match(css, /\.security-submit\s*\{[^}]*width: auto;/s);
-  assert.match(css, /\.security-form \.button-row\s*\{[^}]*flex-wrap: nowrap;/s);
-  assert.match(css, /\.security-action-group\s*\{[^}]*display: flex;/s);
-  assert.match(css, /\.security-action-group\s*\{[^}]*flex-wrap: nowrap;/s);
-  assert.match(css, /\.security-action-group\s*\{[^}]*margin-left: auto;/s);
+  assert.match(css, /\.security-form \.security-actions\s*\{[^}]*display: grid;/s);
+  assert.match(css, /\.security-form \.security-actions\s*\{[^}]*grid-template-columns: max-content minmax\(0, 1fr\);/s);
+  assert.match(css, /\.security-form \.security-actions\s*\{[^}]*width: 100%;/s);
+  assert.match(css, /\.security-form \.security-action-group\s*\{[^}]*display: flex;/s);
+  assert.match(css, /\.security-form \.security-action-group\s*\{[^}]*flex-wrap: nowrap;/s);
+  assert.match(css, /\.security-form \.security-action-group\s*\{[^}]*justify-content: flex-end;/s);
+  assert.match(css, /\.security-form \.security-action-group\s*\{[^}]*justify-self: end;/s);
   assert.match(css, /\.security-form \.shutdown-button\s*\{[^}]*margin-left: 0;/s);
+  assert.match(css, /\.security-form \.shutdown-button\s*\{[^}]*white-space: nowrap;/s);
 });
 
 test("scope page exposes Postman collection import", async () => {

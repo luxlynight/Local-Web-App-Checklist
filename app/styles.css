@@ -103,22 +103,37 @@ body {
   min-width: 0;
 }
 
-.security-form .button-row {
+.security-form .security-actions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
-  flex-wrap: nowrap;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
 }
 
-.security-action-group {
+.security-form .security-action-group {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: nowrap;
-  margin-left: auto;
+  justify-content: flex-end;
+  justify-self: end;
+  min-width: 0;
 }
 
 .security-form .shutdown-button {
   margin-left: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .security-form .security-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .security-form .security-action-group {
+    justify-content: flex-start;
+  }
 }
 
 button,
