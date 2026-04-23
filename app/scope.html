@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body data-app-page="scope">
+    <input id="import-postman-collection" class="hidden-file-input" type="file" accept="application/json,.json" hidden />
     <div class="app-shell">
       <aside class="sidebar">
         <div class="sidebar-block">
@@ -160,7 +161,6 @@
               </table>
             </div>
             <div class="scope-toolbar">
-              <input id="import-postman-collection" class="hidden-file-input" type="file" accept="application/json,.json" hidden />
               <button id="export-api-latex" class="scope-inline-action" type="button" aria-label="Download API inventory LaTeX">↓</button>
               <button id="choose-postman-collection" class="scope-inline-action" type="button" aria-label="Import Postman collection">↑</button>
               <button id="paste-api-table" class="scope-inline-action" type="button" aria-label="Paste APIs">⎘</button>

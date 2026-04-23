@@ -91,6 +91,7 @@ test("scope page exposes Postman collection import", async () => {
   assert.match(html, /id="import-postman-collection"/);
   assert.match(html, /class="hidden-file-input"/);
   assert.match(html, /id="import-postman-collection"[^>]+hidden/);
+  assert.doesNotMatch(html, /<div class="scope-toolbar">\s*<input id="import-postman-collection"/);
   assert.match(html, /id="choose-postman-collection"/);
   assert.match(html, /id="export-api-latex"/);
   assert.match(html, /Download API inventory LaTeX/);
